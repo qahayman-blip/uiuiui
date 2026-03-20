@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مُعين | منصة التعلّم الذكي</title>
+  <!-- Font Awesome للأيقونات (مجاني) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: خط عربي حديث (Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f9fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 8px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* الهيدر */
+    header {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      background-color: rgba(255,255,255,0.9);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: #3b82f6;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo span {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1e293b, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      transition: color 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a:hover {
+      color: #3b82f6;
+    }
+
+    .btn {
+      background-color: #3b82f6;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 40px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 16px -4px rgba(59,130,246,0.3);
+    }
+
+    .btn:hover {
+      background-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -6px rgba(37,99,235,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #3b82f6;
+      color: #3b82f6;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* القسم الرئيسي (hero) */
+    .hero {
+      padding: 60px 0 40px;
+      background: linear-gradient(145deg, #ffffff, #f2f6fd);
+      border-radius: 0 0 40px 40px;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #3b82f6;
+      position: relative;
+    }
+
+    .hero-text h1 span::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: rgba(59,130,246,0.2);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #475569;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+
+    .hero-image i {
+      font-size: 14rem;
+      color: #dbeafe;
+      filter: drop-shadow(0 20px 20px rgba(0,0,0,0.1));
+    }
+
+    /* بطاقات المميزات */
+    .features {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #64748b;
+      max-width: 700px;
+      margin: 0 auto 60px;
+      font-size: 1.2rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 32px;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -12px rgba(59,130,246,0.25);
+    }
+
+    .card-icon {
+      background: #eef2ff;
+      width: 70px;
+      height: 70px;
+      line-height: 70px;
+      text-align: center;
+      border-radius: 30px;
+      margin: 0 auto 20px;
+    }
+
+    .card-icon i {
+      font-size: 2.2rem;
+      color: #3b82f6;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #64748b;
+    }
+
+    /* القسم التجريبي (تفاعلي) */
+    .demo {
+      background: white;
+      padding: 60px 0;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .demo-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .demo-box {
+      flex: 1 1 400px;
+      background: #f8fafc;
+      padding: 30px;
+      border-radius: 40px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 8px 18px -6px rgba(0,0,0,0.1);
+    }
+
+    .demo-box h3 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-box h3 i {
+      color: #3b82f6;
+    }
+
+    .textarea-custom {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      resize: vertical;
+      margin: 20px 0 10px;
+      transition: border 0.2s;
+    }
+
+    .textarea-custom:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    .feedback {
+      background: white;
+      padding: 14px 18px;
+      border-radius: 40px;
+      margin: 16px 0;
+      font-weight: 500;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feedback i {
+      font-size: 1.4rem;
+    }
+
+    .correct-feedback { color: #10b981; }
+    .wrong-feedback { color: #ef4444; }
+
+    .speech-area {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .speech-btn {
+      background: white;
+      border: 2px solid #3b82f6;
+      color: #3b82f6;
+      padding: 14px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .speech-btn i {
+      font-size: 1.6rem;
+    }
+
+    .speech-btn:hover {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .speech-btn.listening {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: white;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    }
+
+    .transcript-box {
+      background: white;
+      padding: 16px;
+      border-radius: 28px;
+      border: 2px solid #e2e8f0;
+      min-height: 70px;
+    }
+
+    .pronounce-hint {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* المسار الشخصي (محاكاة) */
+    .path-section {
+      padding: 60px 0;
+      background: linear-gradient(110deg, #ffffff, #f1f5f9);
+    }
+
+    .path-card {
+      background: white;
+      border-radius: 50px;
+      padding: 40px;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .level-indicator {
+      display: flex;
+      justify-content: space-between;
+      margin: 30px 0;
+      position: relative;
+    }
+
+    .level-indicator::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      z-index: 1;
+    }
+
+    .level-step {
+      position: relative;
+      z-index: 2;
+      background: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 4px solid #e2e8f0;
+      color: #94a3b8;
+    }
+
+    .level-step.active {
+      border-color: #3b82f6;
+      background: #3b82f6;
+      color: white;
+    }
+
+    .level-step.done {
+      background: #10b981;
+      border-color: #10b981;
+      color: white;
+    }
+
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 40px 0;
+      text-align: center;
+      border-radius: 40px 40px 0 0;
+      margin-top: 60px;
+    }
+
+    .footer a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    /* تجاوب */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 16px; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      .hero-text h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <i class="fas fa-robot"></i>
+        <span>مُعين</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">الرئيسية</a>
+        <a href="#features">المميزات</a>
+        <a href="#demo">تجربة حية</a>
+        <a href="#path">مساري</a>
+      </div>
+      <button class="btn">ابدأ الآن مجاناً</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>تعلّم <span>بذكاء</span> مع منصة مُعين</h1>
+        <p>مسارات تعلم مخصصة بتقنيات الذكاء الاصطناعي، تمارين تفاعلية، تصحيح آلي للتعبير الكتابي، ودعم النطق بالتعرف على الصوت.</p>
+        <div class="hero-buttons">
+          <button class="btn">جرب التعلم الذكي</button>
+          <button class="btn btn-outline">شاهد الفيديو</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-chalkboard-teacher"></i>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">لماذا مُعين هو مستقبل تعلّمك؟</h2>
+      <p class="section-sub">مزيج فريد من الذكاء الاصطناعي والتفاعلية المصممة خصيصاً لتحسين مستواك</p>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-route"></i></div>
+          <h3>مسارات مخصصة</h3>
+          <p>يحلل الذكاء الاصطناعي مستواك ويصمم خطة تعلّم فريدة تناسب سرعتك وأهدافك.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-pencil-alt"></i></div>
+          <h3>تصحيح آلي للكتابة</h3>
+          <p>دراسة نصوصك وإعطاء تغذية راجعة فورية عن الأسلوب والقواعد والإبداع.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-microphone-alt"></i></div>
+          <h3>دعم النطق الذكي</h3>
+          <p>تحدث أمام التطبيق واحصل على تحليل دقيق لمخارج الحروف والطلاقة.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-puzzle-piece"></i></div>
+          <h3>تمارين تفاعلية</h3>
+          <p>ألعاب تعليمية وتحديات يومية تجعل التعلّم ممتعاً وتحفز التقدّم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم العروض التفاعلية (محاكاة للوظائف) -->
+  <section id="demo" class="demo">
+    <div class="container">
+      <h2 class="section-title">جرّب بنفسك (محاكاة ذكية)</h2>
+      <p class="section-sub">اضغط وتفاعل – هذه أمثلة حية تعطيك فكرة عن آلية عمل المنصة</p>
+      <div class="demo-container">
+        <!-- تصحيح آلي للتعبير الكتابي -->
+        <div class="demo-box">
+          <h3><i class="fas fa-pen-fancy"></i> التصحيح الآلي للكتابة</h3>
+          <p class="pronounce-hint">اكتب جملة بسيطة (بالعربية) ثم اضغط على "صحح"</p>
+          <textarea id="writingInput" class="textarea-custom" rows="3" placeholder="مثال: أنا ذهب إلى المدرسة أمس..."></textarea>
+          <button id="correctBtn" class="btn" style="width:100%"><i class="fas fa-check-circle"></i> صحح النص</button>
+          <div id="writingFeedback" class="feedback">
+            <i class="fas fa-info-circle"></i>
+            <span>انتظر نتيجة التصحيح...</span>
+          </div>
+        </div>
+
+        <!-- دعم النطق بالتعرف على الصوت -->
+        <div class="demo-box">
+          <h3><i class="fas fa-microphone"></i> تدريب النطق</h3>
+          <p class="pronounce-hint">اضغط على الميكروفون وتكلّم بالعربية (قل: "مرحباً" أو "مُعين")</p>
+          <div class="speech-area">
+            <button id="speechBtn" class="speech-btn"><i class="fas fa-microphone"></i> ابدأ التسجيل</button>
+            <div class="transcript-box" id="transcript">⚡ سَيَظهر هنا ما قلته...</div>
+            <div id="speechFeedback" class="feedback">
+              <i class="fas fa-star"></i>
+              <span>التعليق على النطق سيظهر هنا.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- محاكاة مسار تعلّم مخصص -->
+  <section id="path" class="path-section">
+    <div class="container">
+      <div class="path-card">
+        <h2 style="display: flex; gap:10px;"><i class="fas fa-chart-line" style="color:#3b82f6;"></i> مسارك المخصص لهذا الأسبوع (محاكاة)</h2>
+        <p style="color: #475569;">بناءً على أدائك السابق، يوصي مُعين بهذه المستويات:</p>
+        <div class="level-indicator">
+          <div class="level-step done">1</div>
+          <div class="level-step done">2</div>
+          <div class="level-step active">3</div>
+          <div class="level-step">4</div>
+          <div class="level-step">5</div>
+        </div>
+        <div style="background: #eef2ff; border-radius: 40px; padding: 20px;">
+          <p><i class="fas fa-lightbulb" style="color:#f59e0b;"></i> <strong>التركيز هذا الأسبوع:</strong> تحسين الأخطاء الشائعة في التعبير الكتابي (التذكير والتأنيث) وتدرب على نطق حرفي "الضاد" و"الظاء".</p>
+        </div>
+        <button class="btn" style="margin-top: 25px;"><i class="fas fa-play"></i> تابع التعلم الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 20px;">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <p>© 2025 منصة مُعين للتعلّم الذكي. جميع الحقوق محفوظة.</p>
+      <p>تعمل بتقنيات الذكاء الاصطناعي والتعرف على الصوت.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript للتفاعل والمحاكاة -->
+  <script>
+    (function() {
+      // 1. التصحيح الآلي للتعبير الكتابي (محاكاة بسيطة)
+      const correctBtn = document.getElementById('correctBtn');
+      const writingInput = document.getElementById('writingInput');
+      const writingFeedback = document.getElementById('writingFeedback');
+
+      function simulateCorrection(text) {
+        if (!text.trim()) return "✏️ اكتب شيئاً أولاً.";
+        const lower = text.trim().toLowerCase();
+        let score = 0;
+        let remarks = [];
+
+        // كلمات إيجابية بسيطة (محاكاة)
+        if (lower.includes('أنا') || lower.includes('انا')) remarks.push("✔️ استخدام الضمير مناسب.");
+        else remarks.push("⚠️ حاول استخدام ضمير مثل 'أنا'.");
+
+        if (lower.includes('المدرسة') || lower.includes('مدرسة')) remarks.push("✔️ كلمة 'مدرسة' موفقة.");
+        else remarks.push("💡 جرّب إضافة مفردات تعليمية.");
+
+        if (lower.includes('ذهب') || lower.includes('ذهبت')) remarks.push("✔️ الفعل في الماضي صحيح.");
+        else remarks.push("👌 يمكنك استخدام أفعال أكثر.");
+
+        // أخطاء شائعة وهمية
+        if (lower.includes('التعبير') || lower.includes('كتابة')) remarks.push("🌟 موضوع جيد!");
+
+        // اختيار عشوائي لإضافة لمسة ذكاء
+        const randomComment = ["أسلوبك واضح", "جملة قصيرة لكن مفيدة", "ربما تحتاج إلى ترقيم", "يمكنك الإطالة أكثر"];
+        remarks.push("💬 " + randomComment[Math.floor(Math.random() * randomComment.length)]);
+
+        return remarks.join(' · ');
+      }
+
+      correctBtn.addEventListener('click', function() {
+        const userText = writingInput.value;
+        const feedbackText = simulateCorrection(userText);
+        writingFeedback.innerHTML = `<i class="fas fa-robot" style="color:#3b82f6;"></i> <span>${feedbackText}</span>`;
+      });
+
+      // 2. دعم النطق والتعرف على الصوت (Web Speech API)
+      const speechBtn = document.getElementById('speechBtn');
+      const transcriptDiv = document.getElementById('transcript');
+      const speechFeedback = document.getElementById('speechFeedback');
+
+      // التحقق من دعم المتصفح
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        speechBtn.disabled = true;
+        speechBtn.innerText = 'المتصفح لا يدعم التعرف على الصوت';
+        transcriptDiv.innerText = '❌ عذراً، متصفحك لا يدعم خاصية التعرف على الصوت. جرب Chrome أو Edge.';
+      } else {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'ar-SA'; // العربية
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        let isListening = false;
+
+        speechBtn.addEventListener('click', function() {
+          if (isListening) {
+            recognition.stop();
+            return;
+          }
+          try {
+            recognition.start();
+            isListening = true;
+            speechBtn.classList.add('listening');
+            speechBtn.innerHTML = '<i class="fas fa-stop"></i> جارٍ الاستماع ... اضغط للإيقاف';
+            transcriptDiv.innerText = '🔊 استمع الآن...';
+            speechFeedback.innerHTML = `<i class="fas fa-hourglass-half"></i> <span>أنت تتحدث ...</span>`;
+          } catch (error) {
+            console.warn("خطأ في بدء التعرف:", error);
+          }
+        });
+
+        recognition.onresult = function(event) {
+          const last = event.results.length - 1;
+          const transcript = event.results[last][0].transcript;
+          transcriptDiv.innerText = `📝 " ${transcript} "`;
+
+          // تغذية راجعة بسيطة لمحاكاة تحليل النطق (مقارنة بكلمات مفتاحية)
+          const lowerTranscript = transcript.toLowerCase();
+          if (lowerTranscript.includes('مرحبا') || lowerTranscript.includes('السلام') || lowerTranscript.includes('مُعين')) {
+            speechFeedback.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981;"></i> <span style="color:#10b981;">✔️ نطق ممتاز! وضوح عالٍ.</span>`;
+          } else if (lowerTranscript.includes('مدرسة') || lowerTranscript.includes('تعلم')) {
+            speechFeedback.innerHTML = `<i class="fas fa-check" style="color:#fbbf24;"></i> <span style="color:#b45309;">👍 جيد، حاول تكرار الكلمة بمخارج أكثر دقة.</span>`;
+          } else {
+            speechFeedback.innerHTML = `<i class="fas fa-waveform" style="color:#6366f1;"></i> <span>تم استلام الصوت. تدرب على كلمات مثل "مرحباً" لتحسين النبرة.</span>`;
+          }
+
+          recognition.stop();
+        };
+
+        recognition.onerror = function(event) {
+          transcriptDiv.innerText = '⚠️ حدث خطأ في التعرف. حاول مرة أخرى.';
+          speechFeedback.innerHTML = `<i class="fas fa-exclamation-triangle" style="color:#ef4444;"></i> <span>لم نتمكن من سماعك بوضوح.</span>`;
+          resetButton();
+        };
+
+        recognition.onend = function() {
+          resetButton();
+        };
+
+        function resetButton() {
+          isListening = false;
+          speechBtn.classList.remove('listening');
+          speechBtn.innerHTML = '<i class="fas fa-microphone"></i> ابدأ التسجيل';
+        }
+      }
+
+      // إضافة تأثيرات تفاعلية صغيرة (مثل تغيير لون الخلفية عند التركيز)
+      const textarea = document.querySelector('.textarea-custom');
+      if (textarea) {
+        textarea.addEventListener('focus', () => {
+          textarea.style.borderColor = '#3b82f6';
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>
